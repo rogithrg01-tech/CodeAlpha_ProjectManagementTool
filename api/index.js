@@ -1,11 +1,7 @@
 const app = require('../server/app');
 
 module.exports = (req, res) => {
-  if (req.headers['x-now-route-matches']) {
-    // preserve path
-  }
-  if (!req.url.startsWith('/api/')) {
-    req.url = req.originalUrl || req.url;
-  }
+  res.setHeader('x-debug-url', req.url || '');
+  res.setHeader('x-debug-orig', req.originalUrl || '');
   return app(req, res);
 };
